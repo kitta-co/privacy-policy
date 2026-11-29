@@ -41,12 +41,14 @@
         their handling of DNS requests is governed by their own privacy policies.
       </p>
       <p>
-        With DNS-over-HTTPS, the bootstrap servers you configure are used only
-        to look up the DNS-over-HTTPS endpoint's own hostname. Other requests
-        are sent over HTTPS. DNSimple sends requests as unencrypted DNS only if
-        you turn on Allow plaintext fallback, which is off by default. DNSimple
-        routes only DNS requests: it does not carry your other traffic or change
-        your IP address.
+        If you choose standard DNS servers, requests are sent to them as
+        unencrypted DNS. With DNS-over-HTTPS, requests are sent over HTTPS; the
+        bootstrap servers you configure are used only to look up the
+        DNS-over-HTTPS endpoint's own hostname, and that lookup may be
+        unencrypted. If an HTTPS request fails, DNSimple retries it as
+        unencrypted DNS only if you turned on Allow plaintext fallback, which
+        is off by default. DNSimple routes only DNS requests: it does not carry
+        your other traffic or change your IP address.
       </p>
 
       <h2>Data on Your Device</h2>

@@ -29,8 +29,10 @@
         is not a remote VPN service.
       </p>
       <p>
-        DNS-over-HTTPS is the default for new configurations. Unencrypted DNS
-        is used only if you turn on Allow plaintext fallback.
+        DNS-over-HTTPS is the default for new configurations. Standard DNS
+        servers are unencrypted. With DNS-over-HTTPS, a failed request is
+        retried as unencrypted DNS only if you turn on Allow plaintext
+        fallback, which is off by default.
       </p>
 
       <h2>DNS Analytics</h2>
