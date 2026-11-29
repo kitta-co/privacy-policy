@@ -46,8 +46,8 @@
         bootstrap servers you configure are used only to look up the
         DNS-over-HTTPS endpoint's own hostname, and that lookup may be
         unencrypted. If an HTTPS request fails, DNSimple retries it as
-        unencrypted DNS only if you turned on Allow plaintext fallback, which
-        is off by default. DNSimple routes only DNS requests: it does not carry
+        unencrypted DNS through those bootstrap servers only if you turned on
+        Allow plaintext fallback, which is off by default. DNSimple routes only DNS requests: it does not carry
         your other traffic or change your IP address.
       </p>
 
