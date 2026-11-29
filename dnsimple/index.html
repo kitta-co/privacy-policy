@@ -8,13 +8,13 @@
       name="description"
       content="Privacy policy for DNSimple, a local DNS and DNS-over-HTTPS configuration app."
     >
-    <link rel="stylesheet" href="../style.css?v=20260718-dnsimple1">
+    <link rel="stylesheet" href="../style.css?v=20261129-dnsimple12">
   </head>
   <body>
     <main class="policy">
       <p class="eyebrow">Privacy Policy</p>
       <h1>DNSimple</h1>
-      <p class="updated">Last updated: July 18, 2026</p>
+      <p class="updated">Last updated: November 29, 2026</p>
 
       <p>
         This privacy policy describes how DNSimple handles information when you
@@ -24,9 +24,11 @@
       <section class="card">
         <p>
           <strong>DNSimple does not collect or transmit your data to Kitta Co.</strong>
-          The app has no accounts, analytics, advertising SDKs, or Kitta Co
-          backend services that receive your DNS requests, usage data, or local
-          settings.
+          The app has no accounts, analytics, advertising SDKs, crash
+          reporting, or Kitta Co backend services that receive your DNS
+          requests, DNS history, usage data, purchases, or local settings. We do
+          not sell, use, or disclose to third parties any data from DNSimple for
+          any purpose.
         </p>
       </section>
 
@@ -38,6 +40,14 @@
         you select. Those resolver operators are independent third parties, and
         their handling of DNS requests is governed by their own privacy policies.
       </p>
+      <p>
+        With DNS-over-HTTPS, the bootstrap servers you configure are used only
+        to look up the DNS-over-HTTPS endpoint's own hostname. Other requests
+        are sent over HTTPS. DNSimple sends requests as unencrypted DNS only if
+        you turn on Allow plaintext fallback, which is off by default. DNSimple
+        routes only DNS requests: it does not carry your other traffic or change
+        your IP address.
+      </p>
 
       <h2>Data on Your Device</h2>
       <p>
@@ -48,10 +58,30 @@
         information. This information is not uploaded to Kitta Co.
       </p>
 
+      <h2>DNS Analytics</h2>
+      <p>
+        DNS Analytics, including the features of the optional yearly
+        subscription, is calculated on your device from the DNS history you
+        chose to keep. It is never uploaded. Buying, renewing, cancelling, or
+        letting the subscription expire does not record, delete, or extend your
+        history.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>
+        The DNS Analytics subscription and earlier in-app purchases are sold
+        and processed by Apple. Apple tells the app on your device whether a
+        purchase is active; Kitta Co does not receive your name, Apple Account,
+        or payment details, and DNSimple does not report purchases to Kitta Co
+        or any other service. You can manage or cancel the subscription in your
+        Apple Account settings.
+      </p>
+
       <h2>Your Controls</h2>
       <p>
         You choose which resolver to use and whether to capture DNS logs. You
         can disconnect the local VPN configuration at any time, disable logging,
+        clear DNS history,
         change or remove local settings, or delete the app and its data through
         iOS.
       </p>
