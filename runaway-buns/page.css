@@ -1,0 +1,8 @@
+/* Runaway Buns: small accents on the shared Kitta Co docs style. */
+.policy h1 img { border-radius: 13px; vertical-align: middle; margin-right: 12px; }
+.policy h2 .piece { width: 34px; height: 34px; object-fit: contain; vertical-align: -8px; margin-right: 8px; }
+.policy .card.rb { border-color: #401B16; background: #FFFAE1; }
+.policy .card.rb a { color: #9E2C1A; }
+.policy dl { margin: 0 0 1.2em; }
+.policy dt { font-weight: 700; margin-top: 0.9em; }
+.policy dd { margin: 0.2em 0 0; }

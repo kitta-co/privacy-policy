@@ -20,6 +20,8 @@ Published with GitHub Pages from the `master` branch root at
 - Homem privacy: `https://docs.kitta.co/homem/`
 - Homem support: `https://docs.kitta.co/homem/support/`
 
+- Runaway Buns privacy: `https://docs.kitta.co/runaway-buns/`
+- Runaway Buns support: `https://docs.kitta.co/runaway-buns/support/`
 - Netbento privacy: `https://docs.kitta.co/netbento/`
 - Netbento support: `https://docs.kitta.co/netbento/support/`
 
