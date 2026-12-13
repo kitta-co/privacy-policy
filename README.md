@@ -20,4 +20,7 @@ Published with GitHub Pages from the `master` branch root at
 - Homem privacy: `https://docs.kitta.co/homem/`
 - Homem support: `https://docs.kitta.co/homem/support/`
 
+- Netbento privacy: `https://docs.kitta.co/netbento/`
+- Netbento support: `https://docs.kitta.co/netbento/support/`
+
 - t. privacy: `https://docs.kitta.co/tdot/`
