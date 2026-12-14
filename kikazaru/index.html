@@ -11,7 +11,7 @@
     <main class="policy">
       <p class="eyebrow">Privacy Policy</p>
       <h1>Kikazaru</h1>
-      <p class="updated">Last updated: August 20, 2026</p>
+      <p class="updated">Last updated: December 14, 2026</p>
 
       <p>
         This privacy policy describes how the Kikazaru app ("Kikazaru") handles
@@ -27,12 +27,69 @@
         We do not operate backend services for Kikazaru. There is no account to
         create, no analytics, no crash reporting, and no advertising. Nothing
         you configure or inspect inside the app is uploaded to us for any
-        purpose.
+        purpose. Kikazaru only sends requests to the destinations described
+        below.
       </p>
 
-      <h2>Network Traffic</h2>
+      <h2>The Proxy</h2>
       <p>
-        Kikazaru works by running a tunnel on your device so it can redirect
+        The Proxy tab runs an HTTP proxy on your iPhone or iPad only after you
+        tap Start Proxy, and only while Kikazaru is on screen. It stops when you
+        tap Stop Proxy or leave the app. The first time, iOS asks for permission
+        to use your local network.
+      </p>
+      <p>
+        While it runs, the proxy listens on port 8888. Another device you point
+        at that address, or any device on the same network that can reach it,
+        can send plain HTTP requests through it; it doesn't ask for a password.
+        HTTPS requests are refused and never opened.
+      </p>
+      <p>
+        Each request is forwarded to the address in the first of your enabled
+        rules that matches its hostname, or to its original address if no rule
+        matches. Kikazaru passes on the request's method, body and headers
+        as the client sent them, apart from connection-only headers, so the
+        destination receives them. It adds a header saying the request came
+        through Kikazaru, uses no cookies or
+        cache of its own, and sends the response back to the client without
+        storing it.
+      </p>
+
+      <h2>Recent Requests</h2>
+      <p>
+        The Proxy tab lists up to 50 recent requests. Each entry shows the
+        method, the full original URL including any query string, where the
+        request was sent, which rule matched, the status code and how long it
+        took. The list doesn't keep headers or bodies.
+      </p>
+      <p>
+        The list is held in memory only. It is emptied when you tap Clear or
+        when Kikazaru quits, and it is never written to disk or sent anywhere.
+      </p>
+
+      <h2>Test Rule</h2>
+      <p>
+        Test Rule lets you check a rule with a sample URL. When you tap Send,
+        Kikazaru sends one GET request from your device to the address your
+        rules produce for that URL, and shows the result on screen. The result
+        isn't saved.
+      </p>
+
+      <h2>The Servers You Send Requests To</h2>
+      <p>
+        Requests sent by the proxy or by Test Rule go to destinations you or
+        your rules choose, and those servers receive them along with your
+        network address. Kikazaru adds no destination of its own. How those
+        servers handle what they receive is governed by their own policies.
+      </p>
+
+      <h2>The Local VPN (Versions That Include It)</h2>
+      <p>
+        Kikazaru 1.1 has no VPN and no root certificate. This section and the
+        next apply only to versions that include the local VPN.
+      </p>
+      <p>
+        The local VPN runs a tunnel on your device so Kikazaru can redirect
         requests to hostnames you have configured. It therefore sees network
         traffic while it is switched on. All of that traffic is processed on
         your device, in memory. None of it is sent to us.
@@ -49,13 +106,13 @@
         written to disk.
       </p>
 
-      <h2>The Root Certificate</h2>
+      <h2>The Root Certificate (Versions That Include It)</h2>
       <p>
-        To decrypt the hostnames your rules match, Kikazaru generates its own
-        certificate authority. The private key is created on your device, held
-        in the device keychain, and never leaves it. We never receive it and
-        could not make use of it if we did. Only hostnames matching a rule you
-        wrote are ever decrypted.
+        To decrypt the hostnames your rules match, versions with the local VPN
+        generate their own certificate authority. The private key is created on
+        your device, held in the device keychain, and never leaves it. We never
+        receive it and could not make use of it if we did. Only hostnames
+        matching a rule you wrote are ever decrypted.
       </p>
 
       <h2>Data on Your Device</h2>
