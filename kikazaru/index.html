@@ -11,7 +11,7 @@
     <main class="policy">
       <p class="eyebrow">Privacy Policy</p>
       <h1>Kikazaru</h1>
-      <p class="updated">Last updated: December 14, 2026</p>
+      <p class="updated">Last updated: December 18, 2026</p>
 
       <p>
         This privacy policy describes how the Kikazaru app ("Kikazaru") handles
@@ -89,30 +89,78 @@
         next apply only to versions that include the local VPN.
       </p>
       <p>
-        The local VPN runs a tunnel on your device so Kikazaru can redirect
-        requests to hostnames you have configured. It therefore sees network
-        traffic while it is switched on. All of that traffic is processed on
-        your device, in memory. None of it is sent to us.
+        The local VPN runs only after you switch it on. It runs a tunnel on your
+        device, so the network traffic your device sends while it is on passes
+        through Kikazaru. That traffic is handled on your device, in memory.
+        None of it is sent to us. Turning on the VPN doesn't start the Proxy.
+      </p>
+      <p>What Kikazaru can see depends on the connection:</p>
+      <ul>
+        <li>
+          <strong>Plain HTTP</strong> is unencrypted, so Kikazaru can capture
+          it, including its headers and body, even when no rule matches.
+        </li>
+        <li>
+          <strong>HTTPS to a host your enabled rules match</strong> is
+          decrypted with Kikazaru's root certificate, if you have installed and
+          trusted it. Some apps refuse the certificate, and their requests stay
+          encrypted.
+        </li>
+        <li>
+          <strong>HTTPS that no enabled rule matches</strong> stays encrypted.
+          Kikazaru doesn't read its content, but it can show the host and
+          connection information.
+        </li>
+      </ul>
+
+      <h3>Where traffic goes</h3>
+      <p>
+        A rule with a "Forward to" address sends matching requests to that
+        address instead, together with the original host in a header (named
+        X-Original-Host unless you change or blank it in Settings). A rule with
+        no address only inspects: the request goes on to its original address.
+        Traffic that matches no rule also goes to its original destination.
+        Kikazaru adds no destination of its own.
       </p>
       <p>
-        Traffic that matches one of your rules is forwarded to the destination
-        <em>you</em> chose in that rule. Traffic that matches no rule is carried
-        through to its original destination without being opened. Kikazaru adds
-        no destination of its own, and we have no visibility into either path.
+        By default, Kikazaru connects to destinations directly and uses your
+        device's usual DNS. If you choose an HTTP or SOCKS5 proxy server, or
+        your own DNS or DNS-over-HTTPS servers, in Settings, those servers
+        receive the connections or lookups you send them, under their own
+        policies. Kikazaru is a debugging tool, not an anonymity service.
+      </p>
+
+      <h3>The Traffic tab</h3>
+      <p>
+        The Traffic tab lists the requests and connections the VPN handled:
+        their host, method, path, where they were sent, how they were handled
+        and their result. For requests Kikazaru could read, it can also show
+        headers and bodies. This record is kept in memory only and is never
+        written to disk or sent to us. It is capped: the most recent 500
+        entries, full details for the latest 50, and bodies limited to 64 KB
+        each and 2 MB in total, so older entries and bodies are discarded.
       </p>
       <p>
-        Requests and responses shown in the Traffic tab are held in memory, are
-        capped in size, and are discarded when the tunnel stops. They are not
-        written to disk.
+        Clear removes the Traffic record and captured details. Pause list only
+        freezes what you see; it doesn't stop the VPN or capture. Entries you
+        have already loaded may stay on screen after you switch the VPN off,
+        until you tap Clear or Kikazaru quits.
+      </p>
+      <p>
+        A request can be copied as a command. A copy may include passwords,
+        cookies, access tokens or other private data, and Clear doesn't remove
+        it. iOS's own system diagnostics may also record host and connection
+        information, which Kikazaru doesn't control.
       </p>
 
       <h2>The Root Certificate (Versions That Include It)</h2>
       <p>
-        To decrypt the hostnames your rules match, versions with the local VPN
-        generate their own certificate authority. The private key is created on
-        your device, held in the device keychain, and never leaves it. We never
-        receive it and could not make use of it if we did. Only hostnames
-        matching a rule you wrote are ever decrypted.
+        To decrypt the HTTPS hosts your rules match, versions with the local
+        VPN generate their own certificate authority. The private key is
+        created on your device and kept in its keychain. It is never sent to
+        us; like other keychain items, it can be included in an encrypted backup
+        of your device. Only hosts matching an enabled rule you wrote are
+        decrypted.
       </p>
 
       <h2>Data on Your Device</h2>
