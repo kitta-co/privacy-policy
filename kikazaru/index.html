@@ -117,7 +117,9 @@
       <p>
         A rule with a "Forward to" address sends matching requests to that
         address instead, together with the original host in a header (named
-        X-Original-Host unless you change or blank it in Settings). A rule with
+        X-Original-Host unless you change or blank it in Settings). If that address starts with http:// rather than
+        https://, the request, including its headers, cookies and body, is sent
+        unencrypted, even if it was an HTTPS request. A rule with
         no address only inspects: the request goes on to its original address.
         Traffic that matches no rule also goes to its original destination.
         Kikazaru adds no destination of its own.
@@ -127,7 +129,10 @@
         device's usual DNS. If you choose an HTTP or SOCKS5 proxy server, or
         your own DNS or DNS-over-HTTPS servers, in Settings, those servers
         receive the connections or lookups you send them, under their own
-        policies. Kikazaru is a debugging tool, not an anonymity service.
+        policies. If Kikazaru can't find usable DNS servers from your device or
+        your settings, it sends lookups to Cloudflare (1.1.1.1) and then Google
+        (8.8.8.8), and it can also use them to find a DNS-over-HTTPS server you
+        name. Kikazaru is a debugging tool, not an anonymity service.
       </p>
 
       <h3>The Traffic tab</h3>
