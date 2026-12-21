@@ -17,6 +17,7 @@ Published with GitHub Pages from the `master` branch root at
 - HapTick: `https://docs.kitta.co/haptick/`
 - Kikazaru: `https://docs.kitta.co/kikazaru/`
 
+- Homem app overview: `https://docs.kitta.co/homem/app/`
 - Homem privacy: `https://docs.kitta.co/homem/`
 - Homem support: `https://docs.kitta.co/homem/support/`
 
