@@ -23,4 +23,4 @@
   .homem .example { grid-template-columns: 1fr; gap: 16px; }
   .homem .example figure { max-width: 260px; }
 }
-.homem .eyebrow.exact { text-transform: none; letter-spacing: 0; }
+.homem .eyebrow.exact { text-transform: none; letter-spacing: 0; color: #a3301f; font-size: 0.95rem; }
