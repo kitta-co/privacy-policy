@@ -7,6 +7,8 @@ Published with GitHub Pages from the `master` branch root at
 
 ## Pages
 
+- Pico Manager: `https://docs.kitta.co/pico-manager/`
+
 - Uniboard: `https://docs.kitta.co/uniboard/`
 
 - CardBal: `https://docs.kitta.co/cardbal/`
