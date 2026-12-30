@@ -7,6 +7,8 @@ Published with GitHub Pages from the `master` branch root at
 
 ## Pages
 
+- Sticker Drawer: `https://docs.kitta.co/sticker-drawer/`
+
 - Pico Manager: `https://docs.kitta.co/pico-manager/`
 
 - Uniboard: `https://docs.kitta.co/uniboard/`
